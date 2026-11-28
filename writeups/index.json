@@ -19,6 +19,14 @@
         "es": "fácil",
         "de": "leicht"
       }
+    },
+    {
+      "id": "cti",
+      "label": {
+        "en": "CTI / OSINT",
+        "es": "CTI / OSINT",
+        "de": "CTI / OSINT"
+      }
     }
   ],
   "writeups": [
@@ -155,6 +163,80 @@
         "en": "Recon of my own home network: host discovery, SMB hardening, a pre-auth info leak on the ISP router and CVE-2025-63353.",
         "es": "Reconocimiento de mi propia red: descubrimiento de hosts, SMB endurecido, fuga pre-autenticación en el router del ISP y la CVE-2025-63353.",
         "de": "Aufklärung im eigenen Heimnetz: Host-Erkennung, gehärtetes SMB, ein Pre-Auth-Informationsleck im ISP-Router und CVE-2025-63353."
+      }
+    },
+    {
+      "slug": "steam-qr-phishing-phaas",
+      "languages": [
+        "es"
+      ],
+      "title": {
+        "en": "Steam phishing via QR: from a “gift card” to a Phishing-as-a-Service kit",
+        "es": "Phishing de Steam con QR: de una «tarjeta de regalo» a un kit de Phishing-as-a-Service",
+        "de": "Steam-Phishing per QR: von einer „Geschenkkarte“ zu einem Phishing-as-a-Service-Kit"
+      },
+      "platform": {
+        "en": "Real case · CTI / OSINT",
+        "es": "Caso real · CTI / OSINT",
+        "de": "Realer Fall · CTI / OSINT"
+      },
+      "difficulty": "medium",
+      "date": "2026-11-27",
+      "color": "rose",
+      "categories": [
+        "cti"
+      ],
+      "tags": [
+        "cti",
+        "phishing",
+        "osint",
+        "steam",
+        "typosquatting",
+        "phaas"
+      ],
+      "summary": {
+        "en": "Passive analysis of a phishing campaign against Steam accounts, spread through a QR code inside a fake $100 USD gift card.",
+        "es": "Análisis pasivo de una campaña de phishing contra cuentas de Steam distribuida con un QR dentro de una falsa tarjeta de regalo de $100 USD.",
+        "de": "Passive Analyse einer Phishing-Kampagne gegen Steam-Konten, verbreitet über einen QR-Code in einer gefälschten 100-USD-Geschenkkarte."
+      }
+    },
+    {
+      "slug": "steam-typosquatting-mail-network",
+      "languages": [
+        "es"
+      ],
+      "title": {
+        "en": "The other side of typosquatting: a network capturing email meant for Steam",
+        "es": "La otra cara del typosquatting: una red que captura correos dirigidos a Steam",
+        "de": "Die andere Seite des Typosquattings: ein Netzwerk, das an Steam gerichtete E-Mails abfängt"
+      },
+      "platform": {
+        "en": "Real case · CTI / OSINT",
+        "es": "Caso real · CTI / OSINT",
+        "de": "Realer Fall · CTI / OSINT"
+      },
+      "difficulty": "medium",
+      "date": "2026-11-27",
+      "color": "mint",
+      "categories": [
+        "cti"
+      ],
+      "tags": [
+        "cti",
+        "osint",
+        "typosquatting",
+        "dns",
+        "mx",
+        {
+          "en": "infrastructure",
+          "es": "infraestructura",
+          "de": "Infrastruktur"
+        }
+      ],
+      "summary": {
+        "en": "Passive profiling of a network of domains imitating steamcommunity.com, set up to receive email and with rotating IPs.",
+        "es": "Caracterización pasiva de una red de dominios que imitan a steamcommunity.com, configurados para recibir correo y con IPs que rotan.",
+        "de": "Passive Untersuchung eines Netzwerks von Domains, die steamcommunity.com imitieren, E-Mails empfangen und rotierende IPs nutzen."
       }
     }
   ]
