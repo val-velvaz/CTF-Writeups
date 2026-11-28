@@ -36,7 +36,7 @@ function inline(text) {
       return `<a href="${esc(u)}"${ext}>${label}</a>`;
     })
     .replace(/==([^=]+)==/g, '<span class="flag">$1</span>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*\*(?=\S)(.+?)\*\*/g, '<strong>$1</strong>')   // bold may contain *italic*
     .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
 }
@@ -77,6 +77,7 @@ function table(headRow, bodyRows) {
 export function renderMarkdown(src) {
   const lines = src
     .replace(/\r\n?/g, '\n')
+    .replace(/^---\n[\s\S]*?\n---\n/, '')    // YAML front matter: its data lives in index.json
     .replace(/<!--[\s\S]*?-->/g, '')       // comments = private notes, not rendered
     .split('\n');
   const out = [];
@@ -115,7 +116,7 @@ export function renderMarkdown(src) {
     if (/^>\s?/.test(line)) {
       const buf = [];
       while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
-      out.push(`<blockquote>${inline(buf.join(' '))}</blockquote>`);
+      out.push(`<blockquote>${buf.map(inline).join('<br>')}</blockquote>`);   // each > line on its own line
       continue;
     }
 
