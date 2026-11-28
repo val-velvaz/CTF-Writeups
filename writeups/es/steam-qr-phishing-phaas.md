@@ -44,7 +44,7 @@ El dominio combina **dos** trucos:
 
 En pantallas pequeñas, `nn` y `m` son casi indistinguibles.
 
-Combinar dos modificaciones también tiene un propósito técnico: herramientas como `dnstwist` generan variaciones de **un solo cambio**, así que este dominio **no aparece** en sus resultados (ver la sección 7).
+Combinar dos modificaciones también tiene un propósito técnico: herramientas como `dnstwist` generan variaciones de **un solo cambio**, así que este dominio **no aparece** en sus resultados (ver la sección 8).
 
 ## 3. WHOIS: un dominio de dos días
 
@@ -173,7 +173,35 @@ Las cookies expiran en **1970-01-21**, una fecha absurda. Seguramente el kit con
 
 Ambos indicadores son **consistentes** con desarrolladores de habla rusa, algo frecuente en las bandas de robo de cuentas de Steam. **No son una prueba de atribución.**
 
-## 7. Pivoteo: dominios hermanos
+## 7. El señuelo fue generado con IA de Google
+
+La imagen de la "tarjeta de regalo" se subió a Steam y quedó alojada en `images.steamusercontent.com`, un servidor de Valve, no del atacante. Descargar el original de ahí es pasivo.
+
+| Copia | Formato | Tamaño | SHA-256 |
+|---|---|---|---|
+| Original de Steam | PNG 1264×848, RGB + alfa | 1.88 MB | `7db11ae24b7447dadc885d349b9b0c975d50a3434d34c1c89f3fc0a254d12339` |
+| Copia recibida por WhatsApp | JPEG 1264×848 | 227 kB | `8193d1378b08506dcd40f213a08f4e68222c7438da2dd4666f905c97c2c93ec0` |
+
+La copia de WhatsApp fue recomprimida, así que su hash solo identifica esa copia. El del PNG original sirve como indicador: si el atacante sube **el mismo archivo** desde otras cuentas comprometidas, tendrá el mismo hash.
+
+**Metadatos:** `exiftool` no encontró nada en el original: ni EXIF, ni programa, ni fecha de creación, ni credenciales C2PA. El perfil de color `Google Inc. 2016` de la copia de WhatsApp lo agregó la recompresión, no el atacante.
+
+**Detección de IA, de la señal más débil a la más fuerte:**
+
+1. **Inspección visual:** el texto pequeño tiene errores típicos de generadores de imágenes. Por ejemplo, la portada de Minecraft dice **"MINECRRF"**.
+2. **Detector comercial (Deploy Detect):** 99.9% de probabilidad de imagen generada con IA, atribuida a un modelo de Google ("gemini3", 99.8%). Un detector clasifica por patrones, así que por sí solo no es prueba.
+3. **SynthID (verificación por marca de agua):** la herramienta de verificación de Google **detectó la marca de agua SynthID**, que indica que gran parte o toda la imagen fue generada o editada con IA de Google. A diferencia del detector, esto no es una estimación: es la detección de una marca que el propio generador incrusta.
+
+**Conclusión:** el señuelo de la campaña es una imagen **generada con IA generativa de Google**, con sus metadatos eliminados.
+
+**¿Y la página de phishing? ¿También se hizo con IA?** No se puede saber, por dos razones:
+
+- **Es un clon:** carga los estilos, fuentes, imágenes y scripts del sitio real de Steam. Nadie la "escribió" desde cero.
+- **Su lógica está ofuscada:** el JavaScript propio del kit tiene nombres aleatorios (`pjT7Agp`, `dClA9I`...) que destruyen cualquier rastro del estilo del código original.
+
+Además, en texto y código **no existe una verificación pública equivalente a SynthID**: los detectores de texto con IA estiman probabilidades y fallan con frecuencia. Por eso, en este caso, la única atribución sólida a IA es la de la **imagen**.
+
+## 8. Pivoteo: dominios hermanos
 
 ```bash
 dnstwist --registered steamcommunity.com
@@ -207,6 +235,7 @@ En el mismo resultado apareció una red distinta de typosquatting dedicada a cap
 | Cookie | `token` (JWT, `owner: 626`, `service: Steam`) |
 | Cookie | `session` (JWE `A128KW` / `A128GCM`) |
 | Cookie | `timezoneOffset` |
+| SHA-256 (imagen señuelo, PNG original) | `7db11ae24b7447dadc885d349b9b0c975d50a3434d34c1c89f3fc0a254d12339` |
 | Nameservers | `kami.ns.cloudflare.com`, `morgan.ns.cloudflare.com` |
 
 ## MITRE ATT&CK
@@ -241,3 +270,4 @@ Para separar lo que sé de lo que supongo:
 3. **No pivotees sobre IPs de Cloudflare.** Usa el dominio, el certificado o la estructura de la página.
 4. **Todo pasivo.** Nada de nmap, nada de visitar el sitio, nada de usar los tokens contra su API: además de ilegal, le avisaría al atacante.
 5. **El JWT no es secreto.** La parte central de un JWT solo está codificada, y a veces revela la arquitectura completa del atacante.
+6. **La IA generativa ya es parte del kit del atacante.** El señuelo se hizo con un generador de imágenes. Para atribuirlo, una marca de agua (SynthID) pesa mucho más que un detector que solo estima probabilidades.
